@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eef4ff, #d7e7ff, #c8d8ff);
+            color: #1f2d3d;
+        }
+
+        .app-card {
+            width: min(92vw, 420px);
+            padding: 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 30px rgba(29, 60, 110, 0.16);
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 1.5rem;
+            color: #2d4a7a;
+        }
+
+        .app-card p {
+            margin: 0 0 16px;
+            color: #5a6b84;
+            font-size: 0.95rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #c0d0eb;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4d78c7, #6ea0ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px rgba(77, 120, 199, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(77, 120, 199, 0.3);
+        }
+
+        #preview {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f3f7ff;
+            color: #31527f;
+            font-weight: 600;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-card">
+        <h1>Calendar for 2026</h1>
+        <p>Type your birth-month to see how many days it has</p>
+        <input type="text" name="" id="months" placeholder="Enter a month">
+        <button onclick="monthDays()">How many days?</button>
+        <p id="preview"></p>
+    </div>
+</body>
+</html>
+<script>
+  function monthDays() {
+    let inputValue = document.getElementById("months").value.trim().toLowerCase();
+    let previewElement = document.getElementById("preview");
+
+    if (inputValue === "") {
+        alert("please input a month, it is mandatory!")
+    }else if
+         (inputValue === "september" || inputValue === "april" || inputValue === "june" || inputValue === "november" ) {
+            previewElement.innerHTML = `There are 30 days in ${inputValue}`; 
+        }else if(inputValue === "january" || inputValue === "march" || inputValue === "may" || inputValue === "july" || inputValue === "august" || inputValue === "october" || inputValue === "december"){
+             previewElement.innerHTML = `There are 31 days in ${inputValue}`; 
+        }else if(inputValue === "february"){
+            previewElement.innerHTML =`There are 29 days in ${inputValue}`
+        }else{
+            alert("Please input a valid month.")
+        }
+    }
+    
+  
+
+
+</script>
